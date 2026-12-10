@@ -1,4 +1,4 @@
-# ZARAA MAKEUP
+﻿# ZARAA MAKEUP
 
 Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang dikembangkan menggunakan Flutter. Aplikasi ini membantu pengguna melihat katalog layanan makeup, memilih layanan, melakukan pemesanan, dan melihat riwayat booking. Admin dapat mengelola katalog layanan serta data pemesanan.
 
@@ -41,58 +41,87 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 
 **Registrasi**
 
-![Register](screenshots/pengguna/01-register.png)
+![Register](screenshots/Pengguna/01-register.jpeg)
 
 **Login**
 
-![Login](screenshots/pengguna/03-login.png)
+![Login](screenshots/Pengguna/03-login.jpeg)
 
 **Dashboard**
 
-![Dashboard](screenshots/pengguna/04-dashboard.png)
+![Dashboard](screenshots/Pengguna/04-dashboard.jpeg)
 
 **Katalog Layanan**
 
-![Katalog](screenshots/pengguna/05-katalog.png)
+![Katalog](screenshots/Pengguna/05-katalog.jpeg)
 
 **Detail Layanan**
 
-![Detail Layanan](screenshots/pengguna/06-detail-layanan.png)
+![Detail Layanan](screenshots/Pengguna/06-detail-layanan.jpeg)
 
-**Keranjang**
+**Keranjang Booking**
 
-![Keranjang](screenshots/pengguna/08-keranjang.png)
+![Keranjang](screenshots/Pengguna/08-keranjang-booking.jpeg)
 
 **Booking Berhasil**
 
-![Booking Berhasil](screenshots/pengguna/11-booking-berhasil.png)
+![Booking Berhasil](screenshots/Pengguna/11-booking-berhasil.jpeg)
 
 **Riwayat Booking**
 
-![Riwayat Booking](screenshots/pengguna/12-riwayat-booking.png)
+![Riwayat Booking](screenshots/Pengguna/12-riwayat-booking.jpeg)
 
 ### B. Halaman Admin
 
-**Dashboard Admin**
+**Login Admin**
 
-![Dashboard Admin](screenshots/admin/02-dashboard-admin.png)
+![Login Admin](screenshots/Admin/01-login-admin.jpeg)
 
 **Data Booking**
 
-![Data Booking](screenshots/admin/03-data-booking.png)
+![Data Booking](screenshots/Admin/02-data-booking.jpeg)
+
+**Detail Booking**
+
+![Detail Booking](screenshots/Admin/03-detail-booking.jpeg)
+
+**Edit Status Booking**
+
+![Edit Status Booking](screenshots/Admin/04-edit-status-booking.jpeg)
 
 **Katalog Admin**
 
-![Katalog Admin](screenshots/admin/06-katalog-admin.png)
+![Katalog Admin](screenshots/Admin/06-katalog-admin.jpeg)
 
 **Tambah Layanan**
 
-![Tambah Layanan](screenshots/admin/07-tambah-layanan.png)
+![Tambah Layanan](screenshots/Admin/07-tambah-layanan.jpeg)
 
 **Edit Layanan**
 
-![Edit Layanan](screenshots/admin/09-edit-layanan.png)
+![Edit Layanan](screenshots/Admin/08-edit-layanan.jpeg)
 
+### C. Pengujian dan Aplikasi Android
+
+**Aplikasi Terpasang di HP**
+
+![Aplikasi Android](screenshots/Android/02-aplikasi-terpasang.jpeg)
+
+**Dashboard di HP**
+
+![Dashboard Android](screenshots/Android/03-dashboard-hp.jpeg)
+
+**Flutter Analyze**
+
+![Flutter Analyze](screenshots/Pengujian/01-flutter-analyze.png)
+
+**Flutter Test**
+
+![Flutter Test](screenshots/Pengujian/02-flutter-test.png)
+
+**Build APK Release**
+
+![Build Release](screenshots/Pengujian/03-build-release.png)
 ## 4. Teknologi dan Paket yang Digunakan
 
 - Flutter dan Dart sebagai framework dan bahasa pemrograman.
@@ -107,25 +136,25 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 
 ```text
 ZARAA_MAKEUP_FLUTTER/
-├── android/
-├── assets/
-│   └── images/
-├── lib/
-│   ├── models/
-│   ├── providers/
-│   ├── screens/
-│   ├── services/
-│   └── widgets/
-├── screenshots/
-│   ├── pengguna/
-│   ├── admin/
-│   ├── android/
-│   ├── pengujian/
-│   ├── github/
-│   └── perancangan/
-├── pubspec.yaml
-├── analysis_options.yaml
-└── README.md
+â”œâ”€â”€ android/
+â”œâ”€â”€ assets/
+â”‚   â””â”€â”€ images/
+â”œâ”€â”€ lib/
+â”‚   â”œâ”€â”€ models/
+â”‚   â”œâ”€â”€ providers/
+â”‚   â”œâ”€â”€ screens/
+â”‚   â”œâ”€â”€ services/
+â”‚   â””â”€â”€ widgets/
+â”œâ”€â”€ screenshots/
+â”‚   â”œâ”€â”€ pengguna/
+â”‚   â”œâ”€â”€ admin/
+â”‚   â”œâ”€â”€ android/
+â”‚   â”œâ”€â”€ pengujian/
+â”‚   â”œâ”€â”€ github/
+â”‚   â””â”€â”€ perancangan/
+â”œâ”€â”€ pubspec.yaml
+â”œâ”€â”€ analysis_options.yaml
+â””â”€â”€ README.md
 ```
 
 ## 6. Cara Menjalankan Aplikasi
