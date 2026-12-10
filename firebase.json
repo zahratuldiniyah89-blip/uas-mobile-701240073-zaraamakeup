@@ -1,0 +1,40 @@
+
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "zaraa-makeup",
+          "appId": "1:1070091773362:android:295a25d8d0f05b9b93f0ab",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "zaraa-makeup",
+          "configurations": {
+            "android": "1:1070091773362:android:295a25d8d0f05b9b93f0ab",
+            "web": "1:1070091773362:web:5ba4ac6010f3103993f0ab"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function admin() {
+      return request.auth != null &&
+        exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{id} {
+      allow read: if request.auth != null && request.auth.uid == id;
+    }
+    match /bookings/{id} {
+      allow create: if request.auth != null &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'Menunggu Konfirmasi';
+      allow read: if admin() ||
+        (request.auth != null && resource.data.uid == request.auth.uid);
+      allow update: if admin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      // Pengguna hanya boleh menghapus booking miliknya; admin dapat menghapus semua booking.
+      allow delete: if admin() ||
+        (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+    match /services/{id} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+  }
+}
