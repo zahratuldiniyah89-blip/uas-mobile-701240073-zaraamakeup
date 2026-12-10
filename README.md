@@ -134,28 +134,28 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 
 ## 5. Struktur Project
 
-```text
 ZARAA_MAKEUP_FLUTTER/
-â”œâ”€â”€ android/
-â”œâ”€â”€ assets/
-â”‚   â””â”€â”€ images/
-â”œâ”€â”€ lib/
-â”‚   â”œâ”€â”€ models/
-â”‚   â”œâ”€â”€ providers/
-â”‚   â”œâ”€â”€ screens/
-â”‚   â”œâ”€â”€ services/
-â”‚   â””â”€â”€ widgets/
-â”œâ”€â”€ screenshots/
-â”‚   â”œâ”€â”€ pengguna/
-â”‚   â”œâ”€â”€ admin/
-â”‚   â”œâ”€â”€ android/
-â”‚   â”œâ”€â”€ pengujian/
-â”‚   â”œâ”€â”€ github/
-â”‚   â””â”€â”€ perancangan/
-â”œâ”€â”€ pubspec.yaml
-â”œâ”€â”€ analysis_options.yaml
-â””â”€â”€ README.md
-```
+│
+├── android/
+├── assets/
+├── build/
+├── ios/
+├── lib/
+├── linux/
+├── macos/
+├── public/
+├── screenshots/
+├── test/
+├── web/
+├── windows/
+│
+├── .firebaserc
+├── .gitignore
+├── .metadata
+├── firebase.json
+├── pubspec.lock
+├── pubspec.yaml
+└── README.md
 
 ## 6. Cara Menjalankan Aplikasi
 
