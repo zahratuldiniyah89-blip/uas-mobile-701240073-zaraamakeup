@@ -134,7 +134,7 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 
 ## 5. Struktur Project
 
-ZARAA_MAKEUP_FLUTTER/
+```ZARAA_MAKEUP_FLUTTER/
 │
 ├── android/
 ├── assets/
@@ -155,7 +155,7 @@ ZARAA_MAKEUP_FLUTTER/
 ├── firebase.json
 ├── pubspec.lock
 ├── pubspec.yaml
-└── README.md
+└── README.md```
 
 ## 6. Cara Menjalankan Aplikasi
 
