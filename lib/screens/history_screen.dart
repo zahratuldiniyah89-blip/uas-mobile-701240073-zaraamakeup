@@ -1,7 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
+
 import '../models/booking.dart';
 import '../services/database_service.dart';
 import '../widgets/service_card.dart';
@@ -11,7 +12,7 @@ const statuses = [
   'Menunggu Konfirmasi',
   'Dikonfirmasi',
   'Selesai',
-  'Dibatalkan'
+  'Dibatalkan',
 ];
 
 class HistoryScreen extends StatefulWidget {
@@ -29,8 +30,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
   void initState() {
     super.initState();
     final all = FirebaseFirestore.instance.collection('bookings');
-    _stream =
-        (widget.admin ? all : all.where('uid', isEqualTo: uid)).snapshots();
+    _stream = (widget.admin ? all : all.where('uid', isEqualTo: uid))
+        .snapshots();
   }
 
   Future<void> _deleteBooking(String code, String customerName) async {
@@ -85,9 +86,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   Future<void> _setStatus(String code, String status) async {
     try {
-      await FirebaseFirestore.instance
-          .doc('bookings/$code')
-          .update({'status': status});
+      await FirebaseFirestore.instance.doc('bookings/$code').update({
+        'status': status,
+      });
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
@@ -98,104 +99,114 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title:
-              Text(widget.admin ? 'Admin - Data Booking' : 'Riwayat Booking'),
-          actions: [
-            if (widget.admin) ...[
-              IconButton(
-                  tooltip: 'Kelola katalog',
-                  onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => const CatalogAdminScreen())),
-                  icon: const Icon(Icons.storefront_outlined)),
-              IconButton(
-                  tooltip: 'Logout',
-                  onPressed: () => FirebaseAuth.instance.signOut(),
-                  icon: const Icon(Icons.logout)),
-            ],
-          ],
-        ),
-        body: StreamBuilder(
-          stream: _stream,
-          builder: (_, s) {
-            if (s.hasError) {
-              if (kIsWeb) {
-                return Center(
-                    child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                      'Tidak dapat memuat booking dari Firebase: ${s.error}'),
-                ));
-              }
-              // Cadangan: tampilkan data SQLite
-              return FutureBuilder<List<Booking>>(
-                future: DatabaseService.instance
-                    .getBookings(widget.admin ? null : uid),
-                builder: (_, c) => c.hasData
-                    ? _list(c.data!, offline: true)
-                    : const Center(child: CircularProgressIndicator()),
-              );
-            }
-            if (!s.hasData)
-              return const Center(child: CircularProgressIndicator());
-            final data =
-                s.data!.docs.map((d) => Booking.fromMap(d.data())).toList();
-            if (!kIsWeb) {
-              for (final b in data) {
-                DatabaseService.instance.saveBooking(b);
-              }
-            }
-            return _list(data);
-          },
-        ),
-      );
+    appBar: AppBar(
+      title: Text(widget.admin ? 'Admin - Data Booking' : 'Riwayat Booking'),
+      actions: [
+        if (widget.admin) ...[
+          IconButton(
+            tooltip: 'Kelola katalog',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const CatalogAdminScreen()),
+            ),
+            icon: const Icon(Icons.storefront_outlined),
+          ),
+          IconButton(
+            tooltip: 'Logout',
+            onPressed: () => FirebaseAuth.instance.signOut(),
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ],
+    ),
+    body: StreamBuilder(
+      stream: _stream,
+      builder: (_, s) {
+        if (s.hasError) {
+          if (kIsWeb) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  'Tidak dapat memuat booking dari Firebase: ${s.error}',
+                ),
+              ),
+            );
+          }
+          // Cadangan: tampilkan data SQLite
+          return FutureBuilder<List<Booking>>(
+            future: DatabaseService.instance.getBookings(
+              widget.admin ? null : uid,
+            ),
+            builder: (_, c) => c.hasData
+                ? _list(c.data!, offline: true)
+                : const Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (!s.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final data = s.data!.docs
+            .map((d) => Booking.fromMap(d.data()))
+            .toList();
+        if (!kIsWeb) {
+          for (final b in data) {
+            DatabaseService.instance.saveBooking(b);
+          }
+        }
+        return _list(data);
+      },
+    ),
+  );
 
   Widget _list(List<Booking> data, {bool offline = false}) {
     if (data.isEmpty) return const Center(child: Text('Belum ada booking.'));
     data.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return ListView(padding: const EdgeInsets.all(12), children: [
-      if (offline)
-        const Text('Server tidak dapat diakses, menampilkan data lokal.'),
-      for (final b in data)
-        Card(
-          color: Colors.white,
-          child: ExpansionTile(
-            title: Text('${b.code} - ${b.customerName}'),
-            subtitle: Text('${b.status} | ${rupiah(b.total)}'),
-            childrenPadding: const EdgeInsets.all(16),
-            children: [
-              Text(
+    return ListView(
+      padding: const EdgeInsets.all(12),
+      children: [
+        if (offline)
+          const Text('Server tidak dapat diakses, menampilkan data lokal.'),
+        for (final b in data)
+          Card(
+            color: Colors.white,
+            child: ExpansionTile(
+              title: Text('${b.code} - ${b.customerName}'),
+              subtitle: Text('${b.status} | ${rupiah(b.total)}'),
+              childrenPadding: const EdgeInsets.all(16),
+              children: [
+                Text(
                   'Jadwal: ${b.schedule}\nHP: ${b.phone}\nAlamat: ${b.address}\n'
-                  'Bayar: ${b.paymentMethod}\nItem: ${b.items}'),
-              if (!offline) ...[
-                if (widget.admin)
-                  DropdownButton<String>(
-                    value: b.status,
-                    items: [
-                      for (final v in statuses)
-                        DropdownMenuItem(value: v, child: Text(v))
-                    ],
-                    onChanged: (v) {
-                      if (v != null) _setStatus(b.code, v);
-                    },
-                  ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton.icon(
-                    onPressed: () => _deleteBooking(b.code, b.customerName),
-                    icon: const Icon(Icons.delete_outline, color: Colors.red),
-                    label: const Text(
-                      'Hapus riwayat',
-                      style: TextStyle(color: Colors.red),
+                  'Bayar: ${b.paymentMethod}\nItem: ${b.items}',
+                ),
+                if (!offline) ...[
+                  if (widget.admin)
+                    DropdownButton<String>(
+                      value: b.status,
+                      items: [
+                        for (final v in statuses)
+                          DropdownMenuItem(value: v, child: Text(v)),
+                      ],
+                      onChanged: (v) {
+                        if (v != null) _setStatus(b.code, v);
+                      },
+                    ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: () => _deleteBooking(b.code, b.customerName),
+                      icon: const Icon(Icons.delete_outline, color: Colors.red),
+                      label: const Text(
+                        'Hapus riwayat',
+                        style: TextStyle(color: Colors.red),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
-    ]);
+      ],
+    );
   }
 }

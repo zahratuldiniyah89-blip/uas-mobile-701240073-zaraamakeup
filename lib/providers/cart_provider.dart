@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../models/makeup_service.dart';
 import '../services/api_service.dart';
 import '../services/database_service.dart';
@@ -25,8 +26,9 @@ class CartProvider extends ChangeNotifier {
     _items.clear();
     // Keranjang lokal SQLite hanya digunakan pada Android/iOS/desktop.
     // Flutter Web menggunakan keranjang sementara di memori.
-    final saved =
-        kIsWeb ? <String, int>{} : await DatabaseService.instance.loadCart(uid);
+    final saved = kIsWeb
+        ? <String, int>{}
+        : await DatabaseService.instance.loadCart(uid);
     for (final s in await ApiService().fetchServices()) {
       final q = saved['${s.id}'];
       if (q != null) _items[s.id] = CartLine(service: s, quantity: q);
@@ -38,8 +40,9 @@ class CartProvider extends ChangeNotifier {
   void notifyListeners() {
     super.notifyListeners();
     if (_uid != null && !kIsWeb) {
-      DatabaseService.instance.saveCart(_uid!,
-          {for (final e in _items.entries) '${e.key}': e.value.quantity});
+      DatabaseService.instance.saveCart(_uid!, {
+        for (final e in _items.entries) '${e.key}': e.value.quantity,
+      });
     }
   }
 

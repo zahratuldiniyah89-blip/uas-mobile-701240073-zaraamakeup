@@ -1,8 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/cart_provider.dart';
 import 'history_screen.dart';
 import 'home_screen.dart';
@@ -16,8 +17,10 @@ class AuthGate extends StatelessWidget {
   Widget build(BuildContext context) {
     if (Firebase.apps.isEmpty) {
       return const Scaffold(
-          body: Center(
-              child: Text('Firebase belum dikonfigurasi. Baca PANDUAN.md')));
+        body: Center(
+          child: Text('Firebase belum dikonfigurasi. Baca PANDUAN.md'),
+        ),
+      );
     }
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
@@ -49,17 +52,16 @@ class _RoleGateState extends State<RoleGate> {
         .then((d) => d.exists)
         .catchError((_) => false);
     WidgetsBinding.instance.addPostFrameCallback(
-        (_) => context.read<CartProvider>().load(widget.uid));
+      (_) => context.read<CartProvider>().load(widget.uid),
+    );
   }
 
   @override
   Widget build(BuildContext context) => FutureBuilder<bool>(
-        future: _admin,
-        builder: (_, s) {
-          if (!s.hasData) return _loading;
-          return s.data!
-              ? const HistoryScreen(admin: true)
-              : const HomeScreen();
-        },
-      );
+    future: _admin,
+    builder: (_, s) {
+      if (!s.hasData) return _loading;
+      return s.data! ? const HistoryScreen(admin: true) : const HomeScreen();
+    },
+  );
 }

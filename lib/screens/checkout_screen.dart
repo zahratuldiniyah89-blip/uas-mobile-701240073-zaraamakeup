@@ -1,9 +1,11 @@
 import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
+
 import '../models/booking.dart';
 import '../providers/cart_provider.dart';
 import '../services/database_service.dart';
@@ -66,26 +68,33 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       cart.clear();
       if (!mounted) return;
       await showDialog<void>(
-          context: context,
-          builder: (_) => AlertDialog(
-                title: const Text('Booking berhasil!'),
-                content: Text(
-                    'Kode booking kamu: $code\n${synced ? 'Booking terkirim ke admin.' : 'Tersimpan, menunggu koneksi.'}'),
-                actions: [
-                  TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Selesai'))
-                ],
-              ));
-      if (mounted)
+        context: context,
+        builder: (_) => AlertDialog(
+          title: const Text('Booking berhasil!'),
+          content: Text(
+            'Kode booking kamu: $code\n${synced ? 'Booking terkirim ke admin.' : 'Tersimpan, menunggu koneksi.'}',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Selesai'),
+            ),
+          ],
+        ),
+      );
+      if (mounted) {
         Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(builder: (_) => const HistoryScreen()),
-            (route) => route.isFirst);
+          context,
+          MaterialPageRoute(builder: (_) => const HistoryScreen()),
+          (route) => route.isFirst,
+        );
+      }
     } catch (e) {
-      if (mounted)
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Gagal menyimpan booking: $e')));
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Gagal menyimpan booking: $e')));
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -94,13 +103,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Future<void> _pickSchedule() async {
     final now = DateTime.now();
     final d = await showDatePicker(
-        context: context,
-        initialDate: now.add(const Duration(days: 1)),
-        firstDate: now.add(const Duration(days: 1)),
-        lastDate: now.add(const Duration(days: 365)));
+      context: context,
+      initialDate: now.add(const Duration(days: 1)),
+      firstDate: now.add(const Duration(days: 1)),
+      lastDate: now.add(const Duration(days: 365)),
+    );
     if (d == null || !mounted) return;
     final t = await showTimePicker(
-        context: context, initialTime: const TimeOfDay(hour: 8, minute: 0));
+      context: context,
+      initialTime: const TimeOfDay(hour: 8, minute: 0),
+    );
     if (t == null || !mounted) return;
     _schedule.text = '${d.day}/${d.month}/${d.year} ${t.format(context)}';
   }
@@ -115,60 +127,74 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       appBar: AppBar(title: const Text('Checkout Booking')),
       body: Form(
         key: _key,
-        child: ListView(padding: const EdgeInsets.all(18), children: [
-          const Text('Data Pemesan',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 14),
-          TextFormField(
+        child: ListView(
+          padding: const EdgeInsets.all(18),
+          children: [
+            const Text(
+              'Data Pemesan',
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 14),
+            TextFormField(
               controller: _name,
               decoration: const InputDecoration(labelText: 'Nama pemesan'),
-              validator: _required),
-          const SizedBox(height: 12),
-          TextFormField(
+              validator: _required,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
               controller: _phone,
               keyboardType: TextInputType.phone,
-              decoration:
-                  const InputDecoration(labelText: 'Nomor HP / WhatsApp'),
+              decoration: const InputDecoration(
+                labelText: 'Nomor HP / WhatsApp',
+              ),
               validator: (v) {
                 if (v == null ||
                     !RegExp(r'^08[0-9]{8,13}$').hasMatch(v.trim())) {
                   return 'Gunakan nomor Indonesia, contoh 081234567890';
                 }
                 return null;
-              }),
-          const SizedBox(height: 12),
-          TextFormField(
+              },
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
               controller: _address,
               maxLines: 2,
-              decoration:
-                  const InputDecoration(labelText: 'Alamat / lokasi makeup'),
-              validator: _required),
-          const SizedBox(height: 12),
-          TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'Alamat / lokasi makeup',
+              ),
+              validator: _required,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
               controller: _schedule,
               readOnly: true,
               onTap: _pickSchedule,
               decoration: const InputDecoration(labelText: 'Pilih jadwal'),
-              validator: _required),
-          const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
-            value: _payment,
-            decoration: const InputDecoration(labelText: 'Metode pembayaran'),
-            items: const ['Transfer Bank', 'QRIS', 'Bayar Tunai']
-                .map((v) => DropdownMenuItem(value: v, child: Text(v)))
-                .toList(),
-            onChanged: (v) => setState(() => _payment = v ?? 'Transfer Bank'),
-          ),
-          const SizedBox(height: 22),
-          Text('Total pembayaran: ${rupiah(cart.total)}',
-              style:
-                  const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _saving ? null : _submit,
-            child: Text(_saving ? 'Menyimpan...' : 'KONFIRMASI BOOKING'),
-          ),
-        ]),
+              validator: _required,
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: _payment,
+              decoration: const InputDecoration(labelText: 'Metode pembayaran'),
+              items: const [
+                'Transfer Bank',
+                'QRIS',
+                'Bayar Tunai',
+              ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+              onChanged: (v) => setState(() => _payment = v ?? 'Transfer Bank'),
+            ),
+            const SizedBox(height: 22),
+            Text(
+              'Total pembayaran: ${rupiah(cart.total)}',
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _saving ? null : _submit,
+              child: Text(_saving ? 'Menyimpan...' : 'KONFIRMASI BOOKING'),
+            ),
+          ],
+        ),
       ),
     );
   }

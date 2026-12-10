@@ -26,30 +26,30 @@ class Booking {
   });
 
   Map<String, dynamic> toMap() => {
-        'uid': uid,
-        'code': code,
-        'customerName': customerName,
-        'phone': phone,
-        'address': address,
-        'schedule': schedule,
-        'paymentMethod': paymentMethod,
-        'items': items,
-        'total': total,
-        'status': status,
-        'createdAt': createdAt,
-      };
+    'uid': uid,
+    'code': code,
+    'customerName': customerName,
+    'phone': phone,
+    'address': address,
+    'schedule': schedule,
+    'paymentMethod': paymentMethod,
+    'items': items,
+    'total': total,
+    'status': status,
+    'createdAt': createdAt,
+  };
 
   factory Booking.fromMap(Map<String, dynamic> map) => Booking(
-        uid: map['uid'] as String,
-        code: map['code'] as String,
-        customerName: map['customerName'] as String,
-        phone: map['phone'] as String,
-        address: map['address'] as String,
-        schedule: map['schedule'] as String,
-        paymentMethod: map['paymentMethod'] as String,
-        items: map['items'] as String,
-        total: map['total'] as int,
-        status: map['status'] as String,
-        createdAt: map['createdAt'] as String,
-      );
+    uid: map['uid'] as String,
+    code: map['code'] as String,
+    customerName: map['customerName'] as String,
+    phone: map['phone'] as String,
+    address: map['address'] as String,
+    schedule: map['schedule'] as String,
+    paymentMethod: map['paymentMethod'] as String,
+    items: map['items'] as String,
+    total: map['total'] as int,
+    status: map['status'] as String,
+    createdAt: map['createdAt'] as String,
+  );
 }
