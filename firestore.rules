@@ -15,7 +15,14 @@ service cloud.firestore {
       allow read: if admin() ||
         (request.auth != null && resource.data.uid == request.auth.uid);
       allow update: if admin() &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+  request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+  request.resource.data.status is string &&
+  request.resource.data.status in [
+    'Menunggu Konfirmasi',
+    'Dikonfirmasi',
+    'Selesai',
+    'Dibatalkan'
+  ];
       // Pengguna hanya boleh menghapus booking miliknya; admin dapat menghapus semua booking.
       allow delete: if admin() ||
         (request.auth != null && resource.data.uid == request.auth.uid);
