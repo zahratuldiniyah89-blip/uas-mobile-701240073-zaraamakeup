@@ -27,78 +27,101 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   String _payment = 'Transfer Bank';
   bool _saving = false;
 
-  Future<void> _submit() async {
-    FocusScope.of(context).unfocus();
-    if (!_key.currentState!.validate()) return;
-    final cart = context.read<CartProvider>();
-    if (cart.items.isEmpty) return;
-    setState(() => _saving = true);
+  
+Future<void> _submit() async {
+  FocusScope.of(context).unfocus();
+
+  if (!_key.currentState!.validate()) return;
+
+  final cart = context.read<CartProvider>();
+  if (cart.items.isEmpty) return;
+
+  setState(() => _saving = true);
+
+  try {
+    final now = DateTime.now();
+    final code = 'ZRM-${now.millisecondsSinceEpoch}';
+
+    final booking = Booking(
+      code: code,
+      uid: FirebaseAuth.instance.currentUser!.uid,
+      customerName: _name.text.trim(),
+      phone: _phone.text.trim(),
+      address: _address.text.trim(),
+      schedule: _schedule.text.trim(),
+      paymentMethod: _payment,
+      items: cart.items
+          .map((e) => '${e.service.name} x${e.quantity}')
+          .join(', '),
+      total: cart.total,
+      status: 'Menunggu Konfirmasi',
+      createdAt: now.toIso8601String(),
+    );
+
+    var synced = false;
+
     try {
-      final now = DateTime.now();
-      final code = 'ZRM-${now.millisecondsSinceEpoch}';
-      final booking = Booking(
-        code: code,
-        uid: FirebaseAuth.instance.currentUser!.uid,
-        customerName: _name.text.trim(),
-        phone: _phone.text.trim(),
-        address: _address.text.trim(),
-        schedule: _schedule.text.trim(),
-        paymentMethod: _payment,
-        items: cart.items
-            .map((e) => '${e.service.name} x${e.quantity}')
-            .join(', '),
-        total: cart.total,
-        status: 'Menunggu Konfirmasi',
-        createdAt: now.toIso8601String(),
-      );
-      var synced = true;
-      try {
-        await FirebaseFirestore.instance
-            .doc('bookings/$code')
-            .set(booking.toMap())
-            .timeout(const Duration(seconds: 8));
-      } on TimeoutException {
-        synced = false; // antre, dikirim otomatis saat online
-      }
-      // SQLite tidak didukung langsung oleh Flutter Web.
-      // Di web, Firestore menjadi penyimpanan utama booking.
-      if (!kIsWeb) {
-        await DatabaseService.instance.saveBooking(booking);
-      }
-      cart.clear();
-      if (!mounted) return;
-      await showDialog<void>(
-        context: context,
-        builder: (_) => AlertDialog(
-          title: const Text('Booking berhasil!'),
-          content: Text(
-            'Kode booking kamu: $code\n${synced ? 'Booking terkirim ke admin.' : 'Tersimpan, menunggu koneksi.'}',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Selesai'),
-            ),
-          ],
-        ),
-      );
-      if (mounted) {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (_) => const HistoryScreen()),
-          (route) => route.isFirst,
-        );
-      }
+      await FirebaseFirestore.instance
+          .collection('bookings')
+          .doc(code)
+          .set(booking.toMap())
+          .timeout(const Duration(seconds: 8));
+
+      synced = true;
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Gagal menyimpan booking: $e')));
-      }
-    } finally {
-      if (mounted) setState(() => _saving = false);
+      debugPrint('Penyimpanan Firebase gagal: $e');
     }
+
+    if (!kIsWeb) {
+      await DatabaseService.instance.saveBooking(booking);
+    } else if (!synced) {
+      throw Exception(
+        'Booking gagal disimpan ke Firebase. Periksa koneksi internet.',
+      );
+    }
+
+    cart.clear();
+
+    if (!mounted) return;
+
+    await showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text(
+          synced ? 'Booking berhasil!' : 'Booking tersimpan lokal',
+        ),
+        content: Text(
+          synced
+              ? 'Kode booking kamu: $code\nBooking berhasil dikirim ke admin.'
+              : 'Kode booking kamu: $code\nBooking tersimpan di perangkat, tetapi belum terkirim ke admin. Hubungi admin untuk konfirmasi.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Selesai'),
+          ),
+        ],
+      ),
+    );
+
+    if (mounted) {
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const HistoryScreen()),
+        (route) => route.isFirst,
+      );
+    }
+  } catch (e) {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal menyimpan booking: $e')),
+      );
+    }
+  } finally {
+    if (mounted) setState(() => _saving = false);
   }
+}
+
 
   Future<void> _pickSchedule() async {
     final now = DateTime.now();
