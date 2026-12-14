@@ -1,6 +1,7 @@
-﻿# ZARAA MAKEUP
+﻿:::writing{variant="document" id="83192"}
+# ZARAA MAKEUP
 
-Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang dikembangkan menggunakan Flutter. Aplikasi ini membantu pengguna melihat katalog layanan makeup, memilih layanan, melakukan pemesanan, dan melihat riwayat booking. Admin dapat mengelola katalog layanan serta data pemesanan.
+Aplikasi **Zaraa Makeup** merupakan aplikasi mobile pemesanan jasa makeup yang dikembangkan menggunakan Flutter dan Dart. Aplikasi ini membantu pengguna melihat katalog layanan makeup, memilih layanan, melakukan pemesanan, serta melihat riwayat booking. Admin dapat mengelola katalog layanan dan data pemesanan melalui aplikasi.
 
 ## 1. Identitas Mahasiswa
 
@@ -15,27 +16,31 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 
 ## 2. Fitur Aplikasi
 
-### Fitur Pengguna
+### A. Fitur Pengguna
 - Registrasi akun pengguna.
-- Login dan autentikasi pengguna.
+- Login dan autentikasi menggunakan Firebase Authentication.
 - Melihat dashboard aplikasi.
 - Melihat katalog layanan makeup.
 - Melihat detail dan harga layanan.
 - Menambahkan layanan ke keranjang.
-- Mengisi formulir booking.
+- Mengisi formulir pemesanan atau booking.
 - Melihat riwayat pemesanan.
+- Melihat status booking.
+- Mendukung penyimpanan booking lokal pada perangkat Android ketika penyimpanan Firebase mengalami kendala.
 
-### Fitur Admin
+### B. Fitur Admin
 - Login admin.
-- Melihat dashboard admin.
 - Melihat data booking pengguna.
 - Melihat detail pemesanan.
 - Mengubah status booking.
 - Menambahkan layanan makeup.
 - Mengedit informasi dan harga layanan.
 - Menghapus layanan dari katalog.
+- Mengelola ketersediaan layanan.
 
 ## 3. Screenshot Aplikasi
+
+Screenshot berikut digunakan sebagai dokumentasi tampilan dan pengujian aplikasi.
 
 ### A. Halaman Pengguna
 
@@ -101,7 +106,7 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 
 ![Edit Layanan](screenshots/Admin/08-edit-layanan.jpeg)
 
-### C. Pengujian dan Aplikasi Android
+### C. Aplikasi Android
 
 **Aplikasi Terpasang di HP**
 
@@ -110,6 +115,8 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 **Dashboard di HP**
 
 ![Dashboard Android](screenshots/Android/03-dashboard-hp.jpeg)
+
+### D. Dokumentasi Pengujian
 
 **Flutter Analyze**
 
@@ -122,78 +129,98 @@ Aplikasi mobile **Zaraa Makeup** merupakan aplikasi pemesanan jasa makeup yang d
 **Build APK Release**
 
 ![Build Release](screenshots/Pengujian/03-build-release.png)
+
 ## 4. Teknologi dan Paket yang Digunakan
 
-- Flutter dan Dart sebagai framework dan bahasa pemrograman.
-- Firebase Authentication untuk autentikasi pengguna.
-- Cloud Firestore untuk penyimpanan dan pengelolaan data.
-- Provider untuk state management.
-- HTTP untuk kebutuhan komunikasi HTTP.
-- SQFlite untuk dukungan penyimpanan database lokal sesuai implementasi project.
-- Intl untuk pengolahan format tanggal dan angka.
+- **Flutter**: Framework untuk pengembangan aplikasi mobile.
+- **Dart**: Bahasa pemrograman.
+- **Firebase Authentication**: Autentikasi pengguna dan admin.
+- **Cloud Firestore**: Penyimpanan data booking dan katalog layanan.
+- **Provider**: State management aplikasi.
+- **HTTP**: Kebutuhan komunikasi HTTP.
+- **SQFlite**: Penyimpanan data lokal pada perangkat Android.
+- **Path**: Pengelolaan lokasi penyimpanan database.
+- **Intl**: Pengolahan format tanggal dan angka.
 
 ## 5. Struktur Project
 
-```ZARAA_MAKEUP_FLUTTER/
+```text
+ZARAA_MAKEUP_FLUTTER/
 │
 ├── android/
 ├── assets/
-├── build/
-├── ios/
+│   └── images/
+│       └── catalog/
+│
 ├── lib/
-├── linux/
-├── macos/
-├── public/
+│   ├── models/
+│   ├── providers/
+│   ├── screens/
+│   ├── services/
+│   ├── widgets/
+│   ├── firebase_options.dart
+│   └── main.dart
+│
 ├── screenshots/
+│   ├── Admin/
+│   ├── Android/
+│   ├── Pengguna/
+│   └── Pengujian/
+│
 ├── test/
+│
 ├── web/
-├── windows/
 │
 ├── .firebaserc
 ├── .gitignore
-├── .metadata
 ├── firebase.json
+├── firestore.rules
 ├── pubspec.lock
 ├── pubspec.yaml
-└── README.md```
+└── README.md
+```
 
 ## 6. Cara Menjalankan Aplikasi
 
-Pastikan Flutter dan Android SDK sudah terpasang.
+Pastikan Flutter, Dart, dan Android SDK sudah terpasang.
 
-1. Clone repository:
+### Langkah 1. Clone Repository
 
 ```bash
 git clone https://github.com/zahratuldiniyah89-blip/uas-mobile-701240073-zaraamakeup.git
 ```
 
-2. Masuk ke folder project:
+### Langkah 2. Masuk ke Folder Project
 
 ```bash
 cd uas-mobile-701240073-zaraamakeup
 ```
 
-3. Unduh dependency:
+### Langkah 3. Instal Dependency
 
 ```bash
 flutter pub get
 ```
 
-4. Pastikan konfigurasi Firebase tersedia dan sesuai dengan project Firebase yang digunakan.
+### Langkah 4. Periksa Konfigurasi Firebase
 
-5. Jalankan aplikasi:
+Pastikan konfigurasi Firebase tersedia dan sesuai dengan project Firebase yang digunakan.
+
+### Langkah 5. Jalankan Aplikasi
+
+Hubungkan perangkat Android atau gunakan emulator, kemudian jalankan:
 
 ```bash
 flutter run
 ```
 
-Untuk memeriksa kode:
+### Langkah 6. Pemeriksaan Kode
 
 ```bash
 flutter analyze
 ```
 
-Untuk menjalankan pengujian:
+### Langkah 7. Menjalankan Pengujian
 
 ```bash
 flutter test
@@ -201,32 +228,38 @@ flutter test
 
 ## 7. Hasil Build dan Pengujian
 
-- APK release telah dibuat.
-- APK telah dipasang pada perangkat OPPO A38.
-- Pemeriksaan kode menggunakan `flutter analyze` menghasilkan `No issues found!`.
-- Pengujian aplikasi menggunakan `flutter test` telah dijalankan. Hasil akhirnya dicantumkan berdasarkan output pengujian.
+- APK release aplikasi telah dibuat.
+- Aplikasi telah dipasang pada perangkat Android OPPO A38.
+- Pemeriksaan kode menggunakan `flutter analyze` sebelumnya menghasilkan `No issues found!`.
+- Pengujian menggunakan `flutter test` telah berhasil dijalankan.
+- Pengujian model booking dan layanan mencakup proses konversi data menggunakan `toMap()`, `fromMap()`, `toJson()`, dan `fromJson()`.
+- Pengujian keranjang mencakup penambahan, pengurangan, penghapusan layanan, dan perhitungan total.
 
 ## 8. Download APK
 
 **Versi:** 1.0.0
 
-**Link APK:** [Unduh Zaraa Makeup melalui GitHub Releases](https://github.com/zahratuldiniyah89-blip/uas-mobile-701240073-zaraamakeup/releases/tag/v1.0.0)
+**Link APK:**
+
+[Unduh Zaraa Makeup melalui GitHub Releases](https://github.com/zahratuldiniyah89-blip/uas-mobile-701240073-zaraamakeup/releases/tag/v1.0.0)
 
 ## 9. Video Demonstrasi
 
-Video demonstrasi aplikasi akan memuat penjelasan fitur pengguna, fitur admin, proses pemesanan, struktur kode, dan pengujian aplikasi.
+Video demonstrasi merupakan dokumentasi tambahan yang menjelaskan penggunaan aplikasi, meliputi fitur pengguna, fitur admin, proses booking, pengelolaan katalog, serta pengujian aplikasi.
 
-**Link Video:** [Masukkan tautan video demonstrasi di sini]
+Tautan video demonstrasi akan ditambahkan setelah video selesai dibuat dan diunggah.
 
 ## 10. Akun Pengujian
 
-Akun pengguna dan admin disediakan untuk keperluan demonstrasi dan pengujian aplikasi.
+Akun pengguna dan admin digunakan untuk demonstrasi serta pengujian aplikasi.
 
-- Akun pengguna: [Masukkan akun uji]
-- Akun admin: [Masukkan akun uji]
-
-*Jangan mencantumkan password akun pribadi atau kredensial Firebase.*
+Informasi akun pengujian diberikan secara terpisah untuk keperluan demonstrasi. Kredensial pribadi dan konfigurasi rahasia Firebase tidak dicantumkan dalam repository publik.
 
 ## 11. Catatan Pengembangan
 
-Aplikasi Zaraa Makeup dikembangkan sebagai proyek UAS mata kuliah Pemrograman Mobile. Pengembangan meliputi perancangan tampilan, implementasi navigasi, autentikasi, pengelolaan katalog, pemesanan layanan, penyimpanan data, serta pengujian aplikasi.
+Aplikasi Zaraa Makeup dikembangkan sebagai proyek Ujian Akhir Semester (UAS) mata kuliah Pemrograman Mobile.
+
+Pengembangan aplikasi meliputi perancangan antarmuka, implementasi navigasi, autentikasi, pengelolaan katalog, pemesanan layanan, pengelolaan riwayat booking, penyimpanan data, serta pengujian aplikasi.
+
+Aplikasi menggunakan Firebase sebagai layanan backend dan SQLite sebagai penyimpanan lokal pada perangkat Android sesuai implementasi aplikasi.
+:::
