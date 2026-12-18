@@ -243,19 +243,8 @@ flutter test
 
 [Unduh Zaraa Makeup melalui GitHub Releases](https://github.com/zahratuldiniyah89-blip/uas-mobile-701240073-zaraamakeup/releases/tag/v1.0.0)
 
-## 9. Video Demonstrasi
 
-Video demonstrasi merupakan dokumentasi tambahan yang menjelaskan penggunaan aplikasi, meliputi fitur pengguna, fitur admin, proses booking, pengelolaan katalog, serta pengujian aplikasi.
-
-Tautan video demonstrasi akan ditambahkan setelah video selesai dibuat dan diunggah.
-
-## 10. Akun Pengujian
-
-Akun pengguna dan admin digunakan untuk demonstrasi serta pengujian aplikasi.
-
-Informasi akun pengujian diberikan secara terpisah untuk keperluan demonstrasi. Kredensial pribadi dan konfigurasi rahasia Firebase tidak dicantumkan dalam repository publik.
-
-## 11. Catatan Pengembangan
+## 9. Catatan Pengembangan
 
 Aplikasi Zaraa Makeup dikembangkan sebagai proyek Ujian Akhir Semester (UAS) mata kuliah Pemrograman Mobile.
 
